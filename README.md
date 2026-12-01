@@ -1,36 +1,22 @@
 <!-- markdownlint-disable no-inline-html first-line-h1 -->
-
 <div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="branding/xwaves-dark.png">
+    <img src="branding/xwaves-light.png" alt="XWaves" width="480">
+  </picture>
 
-  <a href="https://velacharts.dev/pine-script/">
-    <img src=".github/banner.png" alt="Vela PineTS: Pine Script® indicators and strategies on Vela" width="100%">
-  </a>
+# XWaveScripting
 
-# Vela PineTS
+  **PineTS scripting adapter for XWaves Chart, with in-process and Web Worker execution of indicators and strategies.**
 
-  <p><strong>Run Pine Script® indicators and strategies on Vela.</strong><br>
-  In-process or in a Web Worker · strategy fills on the chart · Vela's public ScriptingEngine port</p>
-
-  <p><sub>The Pine Script® addon for the open-source core of <a href="https://vela.luxalgo.com/chart">Vela</a>, the next-generation charting platform by <a href="https://www.luxalgo.com/">LuxAlgo</a>, powered by <a href="https://docs.luxalgo.com/developers/pinets">PineTS</a>.</sub></p>
-
-  [![npm version][npm-version-img]][npm-link]
-  [![Downloads][npm-downloads-img]][npm-link]
-  [![License][license-img]][license-link]
-
-  <p>
-    <a href="https://velacharts.dev/pine-script/">Homepage</a> ·
-    <a href="#quick-start">Quick start</a> ·
-    <a href="https://docs.luxalgo.com/vela/user/scripting-engines">Documentation</a> ·
-    <a href="https://github.com/LuxAlgo/Vela">Vela</a> ·
-    <a href="CHANGELOG.md">Changelog</a> ·
-    <a href="#license">License</a>
-  </p>
-
+  [ICPress](https://icpress.org/) · [Quick start](#quick-start) · [Changelog](CHANGELOG.md) · [Upstream source](https://github.com/LuxAlgo/Vela-pinets)
 </div>
-
 <!-- markdownlint-enable no-inline-html -->
 
-Vela PineTS runs native Pine Script® v5 and v6 on [Vela's open-source core](https://github.com/LuxAlgo/Vela).
+Independent fork of [the upstream LuxAlgo project](https://github.com/LuxAlgo/Vela-pinets) (supplied version `0.3.5`). Not affiliated with or endorsed by LuxAlgo or TradingView. Existing API identifiers are retained for source compatibility; upstream npm package names are **local compatibility identifiers only**, not XWaves releases. Do not publish these archives under the upstream package names. See [FORK-CHANGES.md](FORK-CHANGES.md) for the changes and local setup.
+
+
+XWaveScripting runs Pine Script® v5 and v6 on XWaves Chart (forked from [Vela](https://github.com/LuxAlgo/Vela)).
 Paste an `indicator()` or `strategy()` script as you would write it anywhere else: it
 executes through Vela's public `ScriptingEngine` port, in-process (`PineEngine`) or off
 the main thread (`PineWorkerEngine`), with no conversion step. A
@@ -57,8 +43,13 @@ executes is.
 
 ## Installing
 
+For the three-library bundle, first build the sibling `XWavePinesTS` runtime with `npm ci` and `npm run build:prod:all`. Link both local libraries before building this adapter so the worker bundles the local runtime.
+
 ```bash
-npm install @luxalgo/vela-pinets @luxalgo/vela pinets
+npm ci
+npm run link:chart # build ../XWavesChart first
+npm run link:runtime # build ../XWavePinesTS first
+npm run build
 ```
 
 `@luxalgo/vela` and `pinets` are peers of the whole package: the published entry
@@ -233,7 +224,8 @@ naming the import. Without a resolver, a script with an `import` fails to run.
 ## Development
 
 ```bash
-npm install
+npm ci
+npm run link:chart
 npm run playground   # vite playground on http://localhost:5192
 npm test             # vitest
 npm run build        # tsup → dist/
@@ -243,12 +235,11 @@ The playground is the Vela widget plus this package's `PineWorkerEngine` (HMR,
 engine sources from `src/`). An EMA is on from the first paint; the **Code**
 topbar entry runs arbitrary Pine through `chart.runIndicator`.
 
-Vela is consumed as `file:../Vela` (built dist): clone this repo next to
-[Vela](https://github.com/LuxAlgo/Vela) and build Vela first.
+Build the sibling `XWavesChart` folder first, then run `npm run link:chart` here. This links the modified chart and UI kit instead of using the upstream npm distribution. See [FORK-CHANGES.md](FORK-CHANGES.md).
 
 ## License
 
-Vela PineTS is licensed under the **GNU Affero General Public License v3.0**
+XWaveScripting is licensed under the **GNU Affero General Public License v3.0**
 (see [LICENSE](LICENSE)) because it depends on `pinets`, which is AGPL-3.0.
 Vela's open-source core is Apache-2.0 and carries no Pine code. Shipping Pine Script®
 in a closed-source product? See the commercial options on
@@ -258,9 +249,6 @@ Pine Script® is a trademark of TradingView, Inc. Vela PineTS and PineTS are
 independently developed by LuxAlgo and are not affiliated with or endorsed by
 TradingView.
 
-[npm-version-img]: https://img.shields.io/npm/v/%40luxalgo%2Fvela-pinets.svg
-[npm-downloads-img]: https://img.shields.io/npm/dm/%40luxalgo%2Fvela-pinets.svg
-[npm-link]: https://www.npmjs.com/package/@luxalgo/vela-pinets
 
 [license-img]: https://img.shields.io/badge/license-AGPL--3.0-blue.svg
 [license-link]: LICENSE

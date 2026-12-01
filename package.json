@@ -1,7 +1,7 @@
 {
   "name": "@luxalgo/vela-pinets",
   "version": "0.3.5",
-  "description": "Run Pine Script® indicators and strategies on Vela's open-source core: the PineTS engine addon by LuxAlgo, in-process or in a Web Worker, through Vela's public ScriptingEngine port.",
+  "description": "PineTS scripting adapter for XWaves Chart, with in-process and Web Worker execution of indicators and strategies.",
   "license": "AGPL-3.0-only",
   "author": "LuxAlgo",
   "repository": "https://github.com/LuxAlgo/Vela-pinets",
@@ -28,7 +28,9 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "branding",
+    "FORK-CHANGES.md"
   ],
   "sideEffects": false,
   "scripts": {
@@ -37,7 +39,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",
-    "playground": "vite"
+    "playground": "vite",
+    "link:chart": "npm link --no-save --package-lock=false ../XWavesChart ../XWavesChart/packages/vela-ui",
+    "link:runtime": "npm link --no-save --package-lock=false ../XWavePinesTS"
   },
   "peerDependencies": {
     "@luxalgo/vela": "^0.7.7 || ^0.8.0 || ^0.9.0 || ^0.10.0",
@@ -54,5 +58,6 @@
     "typescript-eslint": "^8.0.0",
     "vite": "^8.1.5",
     "vitest": "^4.1.0"
-  }
+  },
+  "private": true
 }

@@ -4,8 +4,8 @@ import { dirname, resolve } from 'node:path';
 
 /**
  * Playground server: `npm run playground` serves playground/ with the ENGINE imported
- * straight from src/ (HMR) and Vela consumed as the built package (`file:../Vela`,
- * dist through its exports map — rebuild Vela there to see a Vela change here). Port
+ * straight from src/ (HMR) and Vela consumed as the linked sibling XWavesChart build (run `npm run link:chart` after building it;
+ * rebuild that library to see its changes here). Port
  * 5192 (Vela OS uses 5190, Vela-pro 5191).
  *
  * The `inline-worker:` scheme is resolved FOR REAL here (same semantics as the tsup
